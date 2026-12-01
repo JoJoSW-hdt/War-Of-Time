@@ -6,11 +6,11 @@ type Enemy = Phaser.Physics.Arcade.Sprite & { hp: number; maxHp: number; nextHit
 export class ArenaScene extends Phaser.Scene {
   private player!: Apprentice; private enemies: Enemy[]=[]; private hp=100; private exp=0; private level=1;
   private wave=1; private kills=0; private hud!: Phaser.GameObjects.Text; private message!: Phaser.GameObjects.Text;
-  private gameOver=false; private victory=false;
+  private gameOver=false; private victory=false; private waveTransition=false;
   constructor(){super("Arena");}
 
   create(){
-    this.hp=100;this.exp=0;this.level=1;this.wave=1;this.kills=0;this.gameOver=false;this.victory=false;this.enemies=[];
+    this.hp=100;this.exp=0;this.level=1;this.wave=1;this.kills=0;this.gameOver=false;this.victory=false;this.waveTransition=false;this.enemies=[];
     this.physics.world.setBounds(0,0,1800,1100);this.cameras.main.setBounds(0,0,1800,1100);
     this.drawArena();this.createTextures();this.player=new Apprentice(this,900,550);this.cameras.main.startFollow(this.player,true,0.08,0.08);
     this.spawnWave();
