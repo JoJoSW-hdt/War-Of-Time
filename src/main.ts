@@ -1,4 +1,4 @@
-import Phaser from "phaser";
+import Phaser from "phaser";\nimport "./style.css";
 import { ArenaScene } from "./scenes/ArenaScene";
 
 const config: Phaser.Types.Core.GameConfig = {
